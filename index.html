@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahron C. Valenzuela — IT Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@900&family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Runs before the page paints: mark JS as on, and apply the saved / system colour theme (no flash)
+    document.documentElement.classList.add('js');
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body class="intro-lock">
+
+  <!-- Intro screen (plays once on page load; click to skip) -->
+  <div class="intro-screen" id="introScreen" aria-hidden="true">
+    <div class="intro-name">
+      <span>A</span><span>H</span><span>R</span><span>O</span><span>N</span>
+    </div>
+    <div class="intro-meta">
+      <span>Ahron C. Valenzuela · IT Portfolio</span>
+      <span class="intro-count" id="introCount">000</span>
+    </div>
+    <div class="intro-bar"><i id="introBar"></i></div>
+  </div>
+  <div class="intro-wipe" aria-hidden="true"></div>
+
+  <nav id="nav">
+    <a href="#home" class="logo">AHRON</a>
+    <div class="nav-right">
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certs">Certs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-photo">
+      <div class="wall"></div>
+      <img class="slide active" src="images/ahron-portrait-cutout.png" alt="Ahron in a black hoodie">
+      <img class="slide" src="images/ahron-wall-cutout.png" alt="Ahron in a yellow shirt">
+    </div>
+    <div class="hero-black"></div>
+    <h1 class="hero-name">Ahron</h1>
+    <div class="scroll-hint">Scroll &darr;</div>
+  </header>
+
+  <!-- Tools I use: scrolling logo strip (right to left) -->
+  <div class="tools" aria-label="Tools I use">
+    <div class="tools-track">
+      <ul class="tools-list">
+        <li><img src="images/logos/java.svg" alt="Java" title="Java"></li>
+        <li><img src="images/logos/csharp.svg" alt="C#" title="C#"></li>
+        <li><img src="images/logos/python.svg" alt="Python" title="Python"></li>
+        <li><img src="images/logos/sql.svg" alt="SQL" title="SQL"></li>
+        <li><img src="images/logos/html.svg" alt="HTML" title="HTML"></li>
+        <li><img src="images/logos/css.svg" alt="CSS" title="CSS"></li>
+        <li><img src="images/logos/excel.svg" alt="Excel" title="Excel"></li>
+        <li><img src="images/logos/googlesheets.svg" alt="Google Sheets" title="Google Sheets"></li>
+        <li><img src="images/logos/powerbi.svg" alt="Power BI" title="Power BI"></li>
+        <li><img src="images/logos/tableau.svg" alt="Tableau" title="Tableau"></li>
+        <li><img src="images/logos/googlecloud.svg" alt="Google Cloud" title="Google Cloud"></li>
+        <li><img src="images/logos/azure.svg" alt="Azure" title="Azure"></li>
+        <li><img src="images/logos/linux.svg" alt="Linux" title="Linux"></li>
+        <li><img src="images/logos/windows.svg" alt="Windows" title="Windows"></li>
+        <li><img src="images/logos/cisco.svg" alt="Cisco" title="Cisco"></li>
+        <li><img src="images/logos/chatgpt.svg" alt="ChatGPT" title="ChatGPT"></li>
+        <li><img src="images/logos/claude.svg" alt="Claude" title="Claude"></li>
+        <li><img src="images/logos/gemini.svg" alt="Gemini" title="Gemini"></li>
+        <li><img src="images/logos/elevenlabs.svg" alt="ElevenLabs" title="ElevenLabs"></li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="intro reveal">
+      <h2><span class="hl">IT student</span>, certified IT Specialist, and short-form video <span class="hl">editor</span></h2>
+      <p>I'm studying Information Technology at Laguna State Polytechnic University and looking for an On-the-Job Training placement where I can contribute from day one and keep learning. I'm comfortable with spreadsheets, databases and dashboards, and I also edit short-form video, so I can support both technical and creative work.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-img reveal">
+        <img src="images/ahron-formal.png" alt="Formal portrait of Ahron C. Valenzuela in a navy blazer">
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">About Me</div>
+        <h3>Hi, I'm Ahron C. Valenzuela.</h3>
+        <p>I'm an Information Technology student at Laguna State Polytechnic University with a strong interest in building practical, well-organized solutions, from web applications and databases to data dashboards. My capstone project, the CPACE Learning Portal, gave me hands-on experience in web application and back-end development.</p>
+        <p>Alongside my studies, I work remotely as an exam proctor, where accuracy, confidentiality and clear communication matter every day. I bring the same attention to detail to every task, adapt quickly to new tools, and work well both independently and as part of a team. I communicate in English and Filipino and am available for on-site, hybrid or remote OJT placements.</p>
+        <div class="stats">
+          <button type="button" class="stat-proof" data-proof="#itsProof">
+            <strong>2</strong><span>IT Specialist certs</span>
+            <em>See proof &rarr;</em>
+          </button>
+          <button type="button" class="stat-proof" data-proof="#certsProof">
+            <strong>23</strong><span>Certs &amp; badges</span>
+            <em>See proof &rarr;</em>
+          </button>
+          <button type="button" class="stat-proof" data-proof="#workProof">
+            <strong>2025</strong><span>Working since</span>
+            <em>See proof &rarr;</em>
+          </button>
+          <button type="button" class="stat-proof" data-proof="#viewsProof">
+            <strong>3M+</strong><span>Generated views</span>
+            <em>See proof &rarr;</em>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="eyebrow reveal">What I Do</div>
+      <div class="services-grid">
+        <div class="service reveal">
+          <div class="num">01</div>
+          <h4>Programming &amp; Web</h4>
+          <p>Java, C#, Python fundamentals, basic SQL, HTML/CSS and web development basics, plus UX design principles.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">02</div>
+          <h4>Data &amp; Analytics</h4>
+          <p>Excel, Google Sheets, Power BI and Tableau: data cleaning and validation, data visualization, and introductory data science.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">03</div>
+          <h4>IT &amp; Infrastructure</h4>
+          <p>Cloud computing concepts, IP addressing and network troubleshooting, Windows and Linux basics, cybersecurity and ethical hacking fundamentals.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">04</div>
+          <h4>AI Tools</h4>
+          <p>ChatGPT, Claude, Gemini and ElevenLabs, prompt design in Google Vertex AI, and Microsoft Azure AI essentials.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">05</div>
+          <h4>Creative</h4>
+          <p>Short-form video editing in CapCut for TikTok, Reels and YouTube Shorts: cutting and pacing, captions, hooks, transitions and audio sync.</p>
+        </div>
+        <div class="service reveal">
+          <div class="num">06</div>
+          <h4>Office &amp; Admin</h4>
+          <p>Data entry, file and record management, email and administrative support, and handling confidential information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="experience">
+    <div class="container">
+      <div class="eyebrow reveal">Experience &amp; Projects</div>
+      <h3 class="reveal">What I've worked on</h3>
+      <div class="timeline">
+        <article class="job reveal">
+          <div class="job-date">Apr 2026 – Present</div>
+          <div>
+            <h4>Clipper &amp; UGC AI Editor</h4>
+            <div class="job-org">Freelance · Short-form video and AI-edited UGC for TikTok, Reels &amp; YouTube Shorts</div>
+            <ul>
+              <li>Cut and edit short-form clips in CapCut: pacing, captions, hooks, transitions and audio sync.</li>
+              <li>Edit AI-generated UGC-style videos for games, products and recipes into scroll-stopping shorts, with strong opening hooks, step-by-step on-screen captions and beat-matched cuts.</li>
+              <li>Turn raw AI footage into polished, platform-ready 9:16 videos for TikTok, Reels and YouTube Shorts.</li>
+              <li>Generated over 3M cumulative views on edited clips.</li>
+              <li>Top clips reached 246K–255K views each.</li>
+            </ul>
+            <button type="button" class="job-proof" data-proof="#viewsProof">See proof &rarr;</button>
+
+            <div class="clips-head">Featured clips <span>200K+ views each</span></div>
+            <div class="clips clips-swipe">
+              <a class="clip" href="https://www.tiktok.com/@motivational_inspi/video/7715219535623638293" target="_blank" rel="noopener">
+                <img class="clip-cover" src="images/clips/7715219535623638293.jpg" alt="Cover of the TikTok clip: Jason reacts to a post about why his eyes are apart" loading="lazy">
+                <span class="clip-time">1:00</span>
+                <span class="clip-play" aria-hidden="true"></span>
+                <div class="clip-info">
+                  <div class="clip-stats">
+                    <strong>246.8K</strong><small>views</small>
+                    <span class="clip-likes">&hearts; 7.5K</span>
+                  </div>
+                  <p class="clip-title">Jason reacts to a post about why his eyes are apart</p>
+                  <span class="clip-handle"><img src="images/logos/tiktok.svg" alt="">@motivational_inspi</span>
+                </div>
+              </a>
+              <a class="clip" href="https://www.tiktok.com/@motivational_inspi/video/7656985082984516871" target="_blank" rel="noopener">
+                <img class="clip-cover" src="images/clips/7656985082984516871.jpg" alt="Cover of the TikTok clip: Haskell chose a selfie over Jason&rsquo;s fan photo" loading="lazy">
+                <span class="clip-time">0:41</span>
+                <span class="clip-play" aria-hidden="true"></span>
+                <div class="clip-info">
+                  <div class="clip-stats">
+                    <strong>247.6K</strong><small>views</small>
+                    <span class="clip-likes">&hearts; 10.7K</span>
+                  </div>
+                  <p class="clip-title">Haskell chose a selfie over Jason&rsquo;s fan photo</p>
+                  <span class="clip-handle"><img src="images/logos/tiktok.svg" alt="">@motivational_inspi</span>
+                </div>
+              </a>
+              <a class="clip" href="https://www.tiktok.com/@clipforfuns_/video/7707126734205783326" target="_blank" rel="noopener">
+                <img class="clip-cover" src="images/clips/7707126734205783326.jpg" alt="Cover of the TikTok clip: Jason gets mogged by Marlon and turns off his camera" loading="lazy">
+                <span class="clip-time">0:25</span>
+                <span class="clip-play" aria-hidden="true"></span>
+                <div class="clip-info">
+                  <div class="clip-stats">
+                    <strong>255.1K</strong><small>views</small>
+                    <span class="clip-likes">&hearts; 9.4K</span>
+                  </div>
+                  <p class="clip-title">Jason gets mogged by Marlon and turns off his camera</p>
+                  <span class="clip-handle"><img src="images/logos/tiktok.svg" alt="">@clipforfuns_</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="clips-head">AI edits <span>Made with AI tools</span></div>
+            <div class="clips">
+              <button type="button" class="clip clip-video" data-video="videos/loadout-ai-edit.mp4" data-poster="images/clips/loadout-ai-edit.jpg" data-title="LOADOUT &mdash; Roblox game promo short">
+                <img class="clip-cover" src="images/clips/loadout-ai-edit.jpg" alt="Cover of the LOADOUT AI edit: NEW, Unstoppable, 5 killstreak">
+                <video class="clip-preview" src="videos/loadout-ai-edit.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-time">0:14</span>
+                <span class="clip-tag">AI Edit</span>
+                <span class="clip-play" aria-hidden="true"></span>
+                <div class="clip-info">
+                  <p class="clip-title">LOADOUT &mdash; Roblox game promo short</p>
+                  <span class="clip-handle">Vertical short · 9:16 · Click to watch with sound</span>
+                </div>
+              </button>
+              <button type="button" class="clip clip-video" data-video="videos/ai-edit-2.mp4" data-poster="images/clips/ai-edit-2.jpg" data-title="3-ingredient cheese quesadilla &mdash; recipe short">
+                <img class="clip-cover" src="images/clips/ai-edit-2.jpg" alt="Cover of the recipe AI edit: 3 ingredients, insane cheese pull">
+                <video class="clip-preview" src="videos/ai-edit-2.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-time">0:16</span>
+                <span class="clip-tag">AI Edit</span>
+                <span class="clip-play" aria-hidden="true"></span>
+                <div class="clip-info">
+                  <p class="clip-title">3-ingredient cheese quesadilla &mdash; recipe short</p>
+                  <span class="clip-handle">Vertical short · 9:16 · Click to watch with sound</span>
+                </div>
+              </button>
+              <button type="button" class="clip clip-video" data-video="videos/ai-edit-3.mp4" data-poster="images/clips/ai-edit-3.jpg" data-title="CPACE Continuing Education &mdash; enrollment promo">
+                <img class="clip-cover" src="images/clips/ai-edit-3.jpg" alt="Cover of the CPACE promo AI edit: Ready to level up your career?">
+                <video class="clip-preview" src="videos/ai-edit-3.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="clip-time">0:27</span>
+                <span class="clip-tag">AI Edit</span>
+                <span class="clip-play" aria-hidden="true"></span>
+                <div class="clip-info">
+                  <p class="clip-title">CPACE Continuing Education &mdash; enrollment promo</p>
+                  <span class="clip-handle">Vertical short · 9:16 · Click to watch with sound</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="job reveal">
+          <div class="job-date">Mar 2025 – Present</div>
+          <div>
+            <h4>Exam Proctor</h4>
+            <div class="job-org">CPACE Philippines · Part-time, Remote (Taguig, NCR)</div>
+            <ul>
+              <li>Proctor exams remotely: verify candidate identity, monitor sessions and enforce testing rules.</li>
+              <li>Provide virtual administrative support, handling candidate records, schedules and confidential exam materials.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job reveal">
+          <div class="job-date">Apr 2026 – Oct 2026</div>
+          <div>
+            <h4>CPACE Learning Portal</h4>
+            <div class="job-org">Thesis / Capstone Project</div>
+            <p>Web-based LMS for CPACE Philippines' continuing education programs: manages courses, tracks learner progress and issues digital certificates. Focus: web application and back-end development.</p>
+            <a class="project-shot" href="https://cpace-three.vercel.app/" target="_blank" rel="noopener" aria-label="Open the live CPACE Learning Portal site">
+              <img src="images/projects/cpace-portal.webp" alt="CPACE Learning Portal shown on a desktop monitor and a phone" width="2000" height="1250" loading="lazy">
+              <span class="project-live">Live site &#8599;</span>
+            </a>
+            <a class="job-proof" href="https://cpace-three.vercel.app/" target="_blank" rel="noopener">Visit cpace-three.vercel.app &rarr;</a>
+          </div>
+        </article>
+        <article class="job reveal">
+          <div class="job-date">Currently enrolled</div>
+          <div>
+            <h4>BS Information Technology</h4>
+            <div class="job-org">Laguna State Polytechnic University – San Pablo City Campus</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="certs" id="certs">
+    <div class="container">
+      <div class="eyebrow reveal">Certifications &amp; Badges</div>
+      <h3 class="reveal">Always learning</h3>
+      <div class="cert-filters reveal" role="group" aria-label="Filter certifications by issuer">
+        <button type="button" class="cert-filter active" data-filter="all" aria-pressed="true">All <span></span></button>
+        <button type="button" class="cert-filter" data-filter="certiport" aria-pressed="false">Certiport <span></span></button>
+        <button type="button" class="cert-filter" data-filter="cisco" aria-pressed="false">Cisco <span></span></button>
+        <button type="button" class="cert-filter" data-filter="ibm" aria-pressed="false">IBM <span></span></button>
+        <button type="button" class="cert-filter" data-filter="google" aria-pressed="false">Google Cloud <span></span></button>
+      </div>
+      <div class="badge-grid">
+        <a class="badge reveal" data-issuer="certiport" href="https://www.credly.com/badges/0eec93e1-e14f-4914-9939-94723e39e01c/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/0eec93e1-e14f-4914-9939-94723e39e01c.png" alt="IT Specialist – Software Development badge" loading="lazy">
+          <h5>IT Specialist – Software Development</h5>
+          <small>Certiport (Pearson VUE) · Nov 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="cisco" href="https://www.credly.com/badges/e762a861-0f3b-4fd9-b055-2044cafe4348/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/e762a861-0f3b-4fd9-b055-2044cafe4348.png" alt="Ethical Hacker badge" loading="lazy">
+          <h5>Ethical Hacker</h5>
+          <small>Cisco · Sep 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="cisco" href="https://www.credly.com/badges/50dd3746-766b-4fa6-a00a-38e844d12dea/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/50dd3746-766b-4fa6-a00a-38e844d12dea.png" alt="Operating Systems Basics badge" loading="lazy">
+          <h5>Operating Systems Basics</h5>
+          <small>Cisco · Aug 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="certiport" href="https://www.credly.com/badges/34f612ff-8a03-4d94-b7e3-a4fffc6a2fa8/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/34f612ff-8a03-4d94-b7e3-a4fffc6a2fa8.png" alt="IT Specialist – Cloud Computing badge" loading="lazy">
+          <h5>IT Specialist – Cloud Computing</h5>
+          <small>Certiport (Pearson VUE) · May 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="cisco" href="https://www.credly.com/badges/e65f822c-eb91-4b83-ae26-00fef4e13f7e/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/e65f822c-eb91-4b83-ae26-00fef4e13f7e.png" alt="Introduction to Data Science badge" loading="lazy">
+          <h5>Introduction to Data Science</h5>
+          <small>Cisco · Apr 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="cisco" href="https://www.credly.com/badges/2ef4129d-7d44-4da2-ad1d-b2ec5d713daa/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/2ef4129d-7d44-4da2-ad1d-b2ec5d713daa.png" alt="Python Essentials 1 badge" loading="lazy">
+          <h5>Python Essentials 1</h5>
+          <small>Cisco · Mar 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/78069f85-c871-4ead-a760-2f27349d49e8/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/78069f85-c871-4ead-a760-2f27349d49e8.png" alt="Web Development Fundamentals badge" loading="lazy">
+          <h5>Web Development Fundamentals</h5>
+          <small>IBM SkillsBuild · Feb 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/e8578d04-8154-417a-a206-71e4b34ee569/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/e8578d04-8154-417a-a206-71e4b34ee569.png" alt="User Experience Design Fundamentals badge" loading="lazy">
+          <h5>User Experience Design Fundamentals</h5>
+          <small>IBM SkillsBuild · Jan 2026</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="google" href="https://www.credly.com/badges/7b0a5b34-5877-42b9-938a-d30268642a18/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/7b0a5b34-5877-42b9-938a-d30268642a18.png" alt="Prompt Design in Vertex AI Skill Badge badge" loading="lazy">
+          <h5>Prompt Design in Vertex AI Skill Badge</h5>
+          <small>Google Cloud · Nov 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/97ea2fa9-6e72-4b70-af2e-2bec40173321/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/97ea2fa9-6e72-4b70-af2e-2bec40173321.png" alt="Digital Literacy badge" loading="lazy">
+          <h5>Digital Literacy</h5>
+          <small>IBM SkillsBuild · Nov 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/357f9c2b-34f7-49e6-bc7e-48a3abe0a35b/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/357f9c2b-34f7-49e6-bc7e-48a3abe0a35b.png" alt="Data Fundamentals badge" loading="lazy">
+          <h5>Data Fundamentals</h5>
+          <small>IBM SkillsBuild · Oct 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/70f8dfaa-1280-498f-a5f5-20b427c2bc41/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/70f8dfaa-1280-498f-a5f5-20b427c2bc41.png" alt="Enterprise Design Thinking Practitioner badge" loading="lazy">
+          <h5>Enterprise Design Thinking Practitioner</h5>
+          <small>IBM SkillsBuild · Oct 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/8af5125e-2414-42d4-b440-f917025aad6f/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/8af5125e-2414-42d4-b440-f917025aad6f.png" alt="Lifelong Professional Skills badge" loading="lazy">
+          <h5>Lifelong Professional Skills</h5>
+          <small>IBM SkillsBuild · Oct 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="cisco" href="https://www.credly.com/badges/47ce6e0a-44c4-429a-8e53-63c203d6921b/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/47ce6e0a-44c4-429a-8e53-63c203d6921b.png" alt="Network Addressing and Basic Troubleshooting badge" loading="lazy">
+          <h5>Network Addressing and Basic Troubleshooting</h5>
+          <small>Cisco · Oct 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/c5a51c6e-5480-4e8b-aff0-6952fef33500/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/c5a51c6e-5480-4e8b-aff0-6952fef33500.png" alt="Cybersecurity Fundamentals badge" loading="lazy">
+          <h5>Cybersecurity Fundamentals</h5>
+          <small>IBM SkillsBuild · Sep 2025</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/bc1cb131-7bfc-402f-8bde-f8770bdc3a73/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/bc1cb131-7bfc-402f-8bde-f8770bdc3a73.png" alt="Artificial Intelligence Fundamentals badge" loading="lazy">
+          <h5>Artificial Intelligence Fundamentals</h5>
+          <small>IBM SkillsBuild · Oct 2024</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/e3db9c40-d243-44c5-b232-4ba380ece5da/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/e3db9c40-d243-44c5-b232-4ba380ece5da.png" alt="Explore Emerging Tech badge" loading="lazy">
+          <h5>Explore Emerging Tech</h5>
+          <small>IBM SkillsBuild · Oct 2024</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/a751fed6-3d4e-4a99-8f13-4b8d6d0ab0bf/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/a751fed6-3d4e-4a99-8f13-4b8d6d0ab0bf.png" alt="Cloud Computing Fundamentals badge" loading="lazy">
+          <h5>Cloud Computing Fundamentals</h5>
+          <small>IBM SkillsBuild · Sep 2024</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+        <a class="badge reveal" data-issuer="ibm" href="https://www.credly.com/badges/5d1b65f3-0cab-4b53-9d8b-9763a824fa20/public_url" target="_blank" rel="noopener">
+          <img src="images/badges/5d1b65f3-0cab-4b53-9d8b-9763a824fa20.png" alt="Fundamentals of Sustainability and Technology badge" loading="lazy">
+          <h5>Fundamentals of Sustainability and Technology</h5>
+          <small>IBM · Sep 2024</small>
+          <span class="verify">Verify &rarr;</span>
+        </a>
+      </div>
+      <p class="also reveal"><strong>Also completed on LinkedIn Learning:</strong> Microsoft Excel · Data Analysis · Data Visualization · Microsoft Azure AI Essentials</p>
+      <div class="cert-links reveal">
+        <a href="https://www.credly.com/users/ahron-valenzuela" target="_blank" rel="noopener" class="btn">Credly · ahron-valenzuela</a>
+        <a href="https://www.credly.com/users/coligado-asd" target="_blank" rel="noopener" class="btn btn-ghost">Credly · coligado-asd</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container reveal">
+      <div class="eyebrow">Get in touch</div>
+      <h3>Let's <span>work</span> together</h3>
+      <p>Looking for an OJT or intern who can handle both technical and creative work? Send me a message.</p>
+      <div class="contact-cards">
+        <a href="mailto:coligadoahron@gmail.com" class="contact-card">
+          <small>Email</small>
+          <span>coligadoahron@gmail.com</span>
+        </a>
+        <a href="tel:+639622849279" class="contact-card">
+          <small>Phone</small>
+          <span>0962 284 9279</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ahron-valenzuela-79663638a/" target="_blank" rel="noopener" class="contact-card">
+          <small>LinkedIn</small>
+          <span>Ahron Valenzuela</span>
+        </a>
+      </div>
+      <a href="mailto:coligadoahron@gmail.com" class="btn">Email Me</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-grid">
+      <div>
+        <h6>Ahron C. Valenzuela</h6>
+        <p>IT student at Laguna State Polytechnic University. OJT / internship applicant.</p>
+        <p><a href="mailto:coligadoahron@gmail.com">coligadoahron@gmail.com</a><br>
+           <a href="tel:+639622849279">0962 284 9279</a></p>
+      </div>
+      <div>
+        <h6>Links</h6>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certs">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Profiles</h6>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/ahron-valenzuela-79663638a/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.credly.com/users/ahron-valenzuela" target="_blank" rel="noopener">Credly · ahron-valenzuela</a></li>
+          <li><a href="https://www.credly.com/users/coligado-asd" target="_blank" rel="noopener">Credly · coligado-asd</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; <span id="year"></span> Ahron C. Valenzuela. All rights reserved.</div>
+  </footer>
+
+  <!-- Proof pop-up for the IT Specialist stat -->
+  <dialog class="proof-modal" id="itsProof" aria-labelledby="itsProofTitle">
+    <button type="button" class="proof-close" aria-label="Close">&times;</button>
+    <div class="eyebrow">Certiport · Pearson VUE</div>
+    <h3 id="itsProofTitle">2 IT Specialist certifications</h3>
+    <p>Industry certifications, verified on Credly. Click a badge to open its verification page.</p>
+    <div class="proof-badges">
+      <a href="https://www.credly.com/badges/0eec93e1-e14f-4914-9939-94723e39e01c/public_url" target="_blank" rel="noopener">
+        <img src="images/badges/0eec93e1-e14f-4914-9939-94723e39e01c.png" alt="IT Specialist – Software Development badge">
+        <h5>IT Specialist – Software Development</h5>
+        <small>Nov 2026</small>
+        <span class="verify">Verify &rarr;</span>
+      </a>
+      <a href="https://www.credly.com/badges/34f612ff-8a03-4d94-b7e3-a4fffc6a2fa8/public_url" target="_blank" rel="noopener">
+        <img src="images/badges/34f612ff-8a03-4d94-b7e3-a4fffc6a2fa8.png" alt="IT Specialist – Cloud Computing badge">
+        <h5>IT Specialist – Cloud Computing</h5>
+        <small>May 2026</small>
+        <span class="verify">Verify &rarr;</span>
+      </a>
+    </div>
+  </dialog>
+
+  <!-- Proof pop-up for the 23 certs & badges stat -->
+  <dialog class="proof-modal" id="certsProof" aria-labelledby="certsProofTitle">
+    <button type="button" class="proof-close" aria-label="Close">&times;</button>
+    <div class="eyebrow">Certifications &amp; Badges</div>
+    <h3 id="certsProofTitle">23 certificates &amp; badges</h3>
+    <p>19 are verified on Credly: click any badge to open its verification page. The other 4 are LinkedIn Learning certificates of completion.</p>
+    <div class="mini-badges">
+      <a href="https://www.credly.com/badges/0eec93e1-e14f-4914-9939-94723e39e01c/public_url" target="_blank" rel="noopener" title="IT Specialist – Software Development · Certiport (Pearson VUE) · Nov 2026"><img src="images/badges/0eec93e1-e14f-4914-9939-94723e39e01c.png" alt="IT Specialist – Software Development badge"><span>IT Specialist – Software Development</span></a>
+      <a href="https://www.credly.com/badges/e762a861-0f3b-4fd9-b055-2044cafe4348/public_url" target="_blank" rel="noopener" title="Ethical Hacker · Cisco · Sep 2026"><img src="images/badges/e762a861-0f3b-4fd9-b055-2044cafe4348.png" alt="Ethical Hacker badge"><span>Ethical Hacker</span></a>
+      <a href="https://www.credly.com/badges/50dd3746-766b-4fa6-a00a-38e844d12dea/public_url" target="_blank" rel="noopener" title="Operating Systems Basics · Cisco · Aug 2026"><img src="images/badges/50dd3746-766b-4fa6-a00a-38e844d12dea.png" alt="Operating Systems Basics badge"><span>Operating Systems Basics</span></a>
+      <a href="https://www.credly.com/badges/34f612ff-8a03-4d94-b7e3-a4fffc6a2fa8/public_url" target="_blank" rel="noopener" title="IT Specialist – Cloud Computing · Certiport (Pearson VUE) · May 2026"><img src="images/badges/34f612ff-8a03-4d94-b7e3-a4fffc6a2fa8.png" alt="IT Specialist – Cloud Computing badge"><span>IT Specialist – Cloud Computing</span></a>
+      <a href="https://www.credly.com/badges/e65f822c-eb91-4b83-ae26-00fef4e13f7e/public_url" target="_blank" rel="noopener" title="Introduction to Data Science · Cisco · Apr 2026"><img src="images/badges/e65f822c-eb91-4b83-ae26-00fef4e13f7e.png" alt="Introduction to Data Science badge"><span>Introduction to Data Science</span></a>
+      <a href="https://www.credly.com/badges/2ef4129d-7d44-4da2-ad1d-b2ec5d713daa/public_url" target="_blank" rel="noopener" title="Python Essentials 1 · Cisco · Mar 2026"><img src="images/badges/2ef4129d-7d44-4da2-ad1d-b2ec5d713daa.png" alt="Python Essentials 1 badge"><span>Python Essentials 1</span></a>
+      <a href="https://www.credly.com/badges/78069f85-c871-4ead-a760-2f27349d49e8/public_url" target="_blank" rel="noopener" title="Web Development Fundamentals · IBM SkillsBuild · Feb 2026"><img src="images/badges/78069f85-c871-4ead-a760-2f27349d49e8.png" alt="Web Development Fundamentals badge"><span>Web Development Fundamentals</span></a>
+      <a href="https://www.credly.com/badges/e8578d04-8154-417a-a206-71e4b34ee569/public_url" target="_blank" rel="noopener" title="User Experience Design Fundamentals · IBM SkillsBuild · Jan 2026"><img src="images/badges/e8578d04-8154-417a-a206-71e4b34ee569.png" alt="User Experience Design Fundamentals badge"><span>User Experience Design Fundamentals</span></a>
+      <a href="https://www.credly.com/badges/7b0a5b34-5877-42b9-938a-d30268642a18/public_url" target="_blank" rel="noopener" title="Prompt Design in Vertex AI Skill Badge · Google Cloud · Nov 2025"><img src="images/badges/7b0a5b34-5877-42b9-938a-d30268642a18.png" alt="Prompt Design in Vertex AI Skill Badge badge"><span>Prompt Design in Vertex AI Skill Badge</span></a>
+      <a href="https://www.credly.com/badges/97ea2fa9-6e72-4b70-af2e-2bec40173321/public_url" target="_blank" rel="noopener" title="Digital Literacy · IBM SkillsBuild · Nov 2025"><img src="images/badges/97ea2fa9-6e72-4b70-af2e-2bec40173321.png" alt="Digital Literacy badge"><span>Digital Literacy</span></a>
+      <a href="https://www.credly.com/badges/357f9c2b-34f7-49e6-bc7e-48a3abe0a35b/public_url" target="_blank" rel="noopener" title="Data Fundamentals · IBM SkillsBuild · Oct 2025"><img src="images/badges/357f9c2b-34f7-49e6-bc7e-48a3abe0a35b.png" alt="Data Fundamentals badge"><span>Data Fundamentals</span></a>
+      <a href="https://www.credly.com/badges/70f8dfaa-1280-498f-a5f5-20b427c2bc41/public_url" target="_blank" rel="noopener" title="Enterprise Design Thinking Practitioner · IBM SkillsBuild · Oct 2025"><img src="images/badges/70f8dfaa-1280-498f-a5f5-20b427c2bc41.png" alt="Enterprise Design Thinking Practitioner badge"><span>Enterprise Design Thinking Practitioner</span></a>
+      <a href="https://www.credly.com/badges/8af5125e-2414-42d4-b440-f917025aad6f/public_url" target="_blank" rel="noopener" title="Lifelong Professional Skills · IBM SkillsBuild · Oct 2025"><img src="images/badges/8af5125e-2414-42d4-b440-f917025aad6f.png" alt="Lifelong Professional Skills badge"><span>Lifelong Professional Skills</span></a>
+      <a href="https://www.credly.com/badges/47ce6e0a-44c4-429a-8e53-63c203d6921b/public_url" target="_blank" rel="noopener" title="Network Addressing and Basic Troubleshooting · Cisco · Oct 2025"><img src="images/badges/47ce6e0a-44c4-429a-8e53-63c203d6921b.png" alt="Network Addressing and Basic Troubleshooting badge"><span>Network Addressing and Basic Troubleshooting</span></a>
+      <a href="https://www.credly.com/badges/c5a51c6e-5480-4e8b-aff0-6952fef33500/public_url" target="_blank" rel="noopener" title="Cybersecurity Fundamentals · IBM SkillsBuild · Sep 2025"><img src="images/badges/c5a51c6e-5480-4e8b-aff0-6952fef33500.png" alt="Cybersecurity Fundamentals badge"><span>Cybersecurity Fundamentals</span></a>
+      <a href="https://www.credly.com/badges/bc1cb131-7bfc-402f-8bde-f8770bdc3a73/public_url" target="_blank" rel="noopener" title="Artificial Intelligence Fundamentals · IBM SkillsBuild · Oct 2024"><img src="images/badges/bc1cb131-7bfc-402f-8bde-f8770bdc3a73.png" alt="Artificial Intelligence Fundamentals badge"><span>Artificial Intelligence Fundamentals</span></a>
+      <a href="https://www.credly.com/badges/e3db9c40-d243-44c5-b232-4ba380ece5da/public_url" target="_blank" rel="noopener" title="Explore Emerging Tech · IBM SkillsBuild · Oct 2024"><img src="images/badges/e3db9c40-d243-44c5-b232-4ba380ece5da.png" alt="Explore Emerging Tech badge"><span>Explore Emerging Tech</span></a>
+      <a href="https://www.credly.com/badges/a751fed6-3d4e-4a99-8f13-4b8d6d0ab0bf/public_url" target="_blank" rel="noopener" title="Cloud Computing Fundamentals · IBM SkillsBuild · Sep 2024"><img src="images/badges/a751fed6-3d4e-4a99-8f13-4b8d6d0ab0bf.png" alt="Cloud Computing Fundamentals badge"><span>Cloud Computing Fundamentals</span></a>
+      <a href="https://www.credly.com/badges/5d1b65f3-0cab-4b53-9d8b-9763a824fa20/public_url" target="_blank" rel="noopener" title="Fundamentals of Sustainability and Technology · IBM · Sep 2024"><img src="images/badges/5d1b65f3-0cab-4b53-9d8b-9763a824fa20.png" alt="Fundamentals of Sustainability and Technology badge"><span>Fundamentals of Sustainability and Technology</span></a>
+    </div>
+    <p class="mini-note"><strong>LinkedIn Learning:</strong> Microsoft Excel · Data Analysis · Data Visualization · Microsoft Azure AI Essentials</p>
+  </dialog>
+
+  <!-- Proof pop-up for the working-since stat -->
+  <dialog class="proof-modal" id="workProof" aria-labelledby="workProofTitle">
+    <button type="button" class="proof-close" aria-label="Close">&times;</button>
+    <div class="eyebrow">Work Experience</div>
+    <h3 id="workProofTitle">Exam Proctor since March 2025</h3>
+    <p><strong>CPACE Philippines</strong> · Part-time, Remote (Taguig, NCR) · Mar 2025 – Present</p>
+    <ul class="proof-list">
+      <li>Proctor exams remotely: verify candidate identity, monitor sessions and enforce testing rules.</li>
+      <li>Provide virtual administrative support, handling candidate records, schedules and confidential exam materials.</li>
+    </ul>
+    <a class="btn" href="https://www.linkedin.com/in/ahron-valenzuela-79663638a/" target="_blank" rel="noopener">View on LinkedIn</a>
+  </dialog>
+
+  <!-- AI edit video player pop-up -->
+  <dialog class="proof-modal video-modal" id="videoModal" aria-labelledby="videoModalTitle">
+    <button type="button" class="proof-close" aria-label="Close">&times;</button>
+    <div class="eyebrow">AI Edit</div>
+    <h3 id="videoModalTitle"></h3>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+
+  <!-- Proof pop-up for the 3M+ views stat -->
+  <dialog class="proof-modal" id="viewsProof" aria-labelledby="viewsProofTitle">
+    <button type="button" class="proof-close" aria-label="Close">&times;</button>
+    <div class="eyebrow">Video Editing</div>
+    <h3 id="viewsProofTitle">3.0M views generated</h3>
+    <p>Cumulative views on the short-form videos I edited in CapCut for TikTok, Reels and YouTube Shorts.</p>
+    <img src="images/views-proof.png" alt="Analytics chart showing cumulative views growing to 3.0 million by December 15">
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
